@@ -44,6 +44,9 @@ func main() {
 	captureCmd := cmdCapture{global: &globalCmd}
 	app.AddCommand(captureCmd.command())
 
+	runCmd := cmdRun{global: &globalCmd}
+	app.AddCommand(runCmd.command())
+
 	validateCmd := cmdValidate{global: &globalCmd}
 	app.AddCommand(validateCmd.command())
 
