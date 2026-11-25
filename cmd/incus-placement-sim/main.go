@@ -41,6 +41,9 @@ func main() {
 	app.SetVersionTemplate("{{.Version}}\n")
 	app.Version = version.Version
 
+	captureCmd := cmdCapture{global: &globalCmd}
+	app.AddCommand(captureCmd.command())
+
 	validateCmd := cmdValidate{global: &globalCmd}
 	app.AddCommand(validateCmd.command())
 
