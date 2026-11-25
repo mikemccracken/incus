@@ -47,6 +47,9 @@ func main() {
 	runCmd := cmdRun{global: &globalCmd}
 	app.AddCommand(runCmd.command())
 
+	testCmd := cmdTest{global: &globalCmd}
+	app.AddCommand(testCmd.command())
+
 	validateCmd := cmdValidate{global: &globalCmd}
 	app.AddCommand(validateCmd.command())
 

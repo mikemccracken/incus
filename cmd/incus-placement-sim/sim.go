@@ -639,6 +639,11 @@ type callArg struct {
 
 // call records a function called by the scriptlet, noting which cluster member it was about (if any).
 func (p *simProvider) call(function string, args ...callArg) {
+	// Queries made by scenarios aren't part of a placement, so there is nothing to record them in.
+	if p.res == nil {
+		return
+	}
+
 	entry := traceEntry{Kind: traceCall, Function: function}
 
 	shown := make([]string, 0, len(args))
