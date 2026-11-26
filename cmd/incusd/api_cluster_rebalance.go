@@ -329,7 +329,7 @@ func clusterRebalanceServers(ctx context.Context, s *state.State, srcServer *Ser
 		}
 
 		// Calculate resource consumption.
-		cpuUsage, memUsage, _, err := instance.ResourceUsage(inst.ExpandedConfig(), inst.ExpandedDevices().CloneNative(), api.InstanceType(inst.Type().String()))
+		cpuUsage, memUsage, _, err := internalInstance.ResourceUsage(inst.ExpandedConfig(), inst.ExpandedDevices().CloneNative(), api.InstanceType(inst.Type().String()))
 		if err != nil {
 			return -1, fmt.Errorf("Failed to establish instance resource usage: %w", err)
 		}

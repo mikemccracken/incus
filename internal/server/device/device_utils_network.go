@@ -21,6 +21,7 @@ import (
 	"github.com/vishvananda/netlink/nl"
 	"golang.org/x/sys/unix"
 
+	internalInstance "github.com/lxc/incus/v7/internal/instance"
 	"github.com/lxc/incus/v7/internal/server/bgp"
 	deviceConfig "github.com/lxc/incus/v7/internal/server/device/config"
 	pcidev "github.com/lxc/incus/v7/internal/server/device/pci"
@@ -824,7 +825,7 @@ func nicValidateQdisc(config deviceConfig.Device, instType instancetype.Type) er
 
 // nicQdiscQueueCount returns the number of transmit queues QEMU attaches to a VM NIC.
 func nicQdiscQueueCount(instConfig map[string]string) (int, error) {
-	cpus, err := instance.CPUUsage(instConfig, api.InstanceTypeVM)
+	cpus, err := internalInstance.CPUUsage(instConfig, api.InstanceTypeVM)
 	if err != nil {
 		return 0, err
 	}
