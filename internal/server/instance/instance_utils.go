@@ -33,7 +33,7 @@ import (
 	"github.com/lxc/incus/v7/internal/server/project"
 	"github.com/lxc/incus/v7/internal/server/seccomp"
 	"github.com/lxc/incus/v7/internal/server/state"
-	storageDrivers "github.com/lxc/incus/v7/internal/server/storage/drivers"
+	"github.com/lxc/incus/v7/internal/server/storage/drivers/storagedefault"
 	"github.com/lxc/incus/v7/internal/server/sys"
 	localUtil "github.com/lxc/incus/v7/internal/server/util"
 	internalUtil "github.com/lxc/incus/v7/internal/util"
@@ -1407,7 +1407,7 @@ func ResourceUsage(instConfig map[string]string, instDevices map[string]map[stri
 
 		// Apply VM root disk size defaults if not specified.
 		if instType == api.InstanceTypeVM && rootDiskSizeStr == "" {
-			rootDiskSizeStr = storageDrivers.DefaultBlockSize
+			rootDiskSizeStr = storagedefault.BlockSize
 		}
 
 		if rootDiskSizeStr != "" {

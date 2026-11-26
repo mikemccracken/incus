@@ -51,6 +51,7 @@ import (
 	"github.com/lxc/incus/v7/internal/server/response"
 	"github.com/lxc/incus/v7/internal/server/state"
 	"github.com/lxc/incus/v7/internal/server/storage/drivers"
+	"github.com/lxc/incus/v7/internal/server/storage/drivers/storagedefault"
 	"github.com/lxc/incus/v7/internal/server/storage/memorypipe"
 	"github.com/lxc/incus/v7/internal/server/storage/s3"
 	localUtil "github.com/lxc/incus/v7/internal/server/util"
@@ -3399,7 +3400,7 @@ func (b *backend) GetInstanceUsage(inst instance.Instance) (*VolumeUsage, error)
 
 	sizeStr, ok := rootDiskConf["size"]
 	if !ok && volType == drivers.VolumeTypeVM {
-		sizeStr = drivers.DefaultBlockSize
+		sizeStr = storagedefault.BlockSize
 	}
 
 	if sizeStr != "" {

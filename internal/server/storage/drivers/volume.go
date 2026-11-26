@@ -22,6 +22,7 @@ import (
 	"github.com/lxc/incus/v7/internal/server/operations"
 	"github.com/lxc/incus/v7/internal/server/refcount"
 	"github.com/lxc/incus/v7/internal/server/state"
+	"github.com/lxc/incus/v7/internal/server/storage/drivers/storagedefault"
 	internalUtil "github.com/lxc/incus/v7/internal/util"
 	"github.com/lxc/incus/v7/shared/api"
 	"github.com/lxc/incus/v7/shared/idmap"
@@ -36,9 +37,6 @@ const tmpVolSuffix = ".incustmp"
 
 // isoVolSuffix suffix used for iso content type volumes.
 const isoVolSuffix = ".iso"
-
-// DefaultBlockSize is the default size of block volumes.
-const DefaultBlockSize = "10GiB"
 
 // DefaultFilesystem filesystem to use for block devices by default.
 const DefaultFilesystem = "ext4"
@@ -658,7 +656,7 @@ func (v Volume) ConfigSize() string {
 	// If volume size isn't defined in either volume or pool config, then for block volumes or block-backed
 	// volumes return the defaultBlockSize.
 	if (size == "" || size == "0") && (v.contentType == ContentTypeBlock || v.IsBlockBacked()) {
-		return DefaultBlockSize
+		return storagedefault.BlockSize
 	}
 
 	// Return defined size or empty string if not defined.

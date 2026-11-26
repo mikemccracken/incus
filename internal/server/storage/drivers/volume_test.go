@@ -5,6 +5,8 @@ import (
 	"testing"
 
 	"github.com/stretchr/testify/assert"
+
+	"github.com/lxc/incus/v7/internal/server/storage/drivers/storagedefault"
 )
 
 // Test Volume_ConfigSizeFromSource.
@@ -46,7 +48,7 @@ func Test_Volume_ConfigSizeFromSource(t *testing.T) {
 			vol:    Volume{driver: &nonBlockBackedDriver, volType: VolumeTypeVM, contentType: ContentTypeBlock},
 			srcVol: Volume{volType: VolumeTypeImage},
 			err:    nil,
-			size:   DefaultBlockSize,
+			size:   storagedefault.BlockSize,
 		},
 		{
 			// Check that the volume's smaller size than source image's rootfs size causes error.
@@ -108,7 +110,7 @@ func Test_Volume_ConfigSizeFromSource(t *testing.T) {
 			vol:    Volume{driver: &blockBackedDriver, volType: VolumeTypeVM, config: map[string]string{}},
 			srcVol: Volume{volType: VolumeTypeImage, config: map[string]string{"volatile.rootfs.size": "5GiB"}},
 			err:    nil,
-			size:   DefaultBlockSize,
+			size:   storagedefault.BlockSize,
 		},
 		{
 			// Check volume's size is used when VM filesystem volume is supplied with image source.
